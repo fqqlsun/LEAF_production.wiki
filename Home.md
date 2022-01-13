@@ -8,7 +8,10 @@ The basic spatial output unit of the LEAF production code is a tile (900km x 900
 
 LEAF production code is released under the Government of Canada's [Open Government License](https://open.canada.ca/en/open-government-licence-canada)
 
-## Code Efficiency
+## Current Efficiency
 GEE applications (in either Javascript or Python) work based on a client-server architecture. This means that a user computer (client side), on which an application is intuitively executed, actually is a command sender, the majority of the computations are carried out on GEE cloud servers. In another word, a user computer is not a critical factor determining the efficiency of the LEAF production code. To verify this, we conducted an experiment with two totally different client-side user computers, a local computer and a virtual machine on Google Cloud. The experiment revealed that both testing environments need a similar amount of time to complete the computations for producing one tile’s parameter dataset. 
 
 Currently, at least 2 hours is required on average to produce a 20m resolution monthly parameter dataset for one tile, meaning that the generation of a Canadian national (26 tiles) one month 20m resolution biophysical parameter dataset requires at least 52 hours. Of course, this time requirement varies depending on the location of a tile, network connection status and time zone (day, night or weekend). So it can be estimated that three or 4 days are required to operationally finish a monthly 20m resolution national biophysical parameter map.  
+
+## Code in Repository
+This repository does not include all the Python code of LEAF production tool. The main purpose of this repository is to keep a communication channel for investigating the efficiency of running LEAF production code on a Google Cloud VM.      
