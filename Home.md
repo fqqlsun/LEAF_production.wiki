@@ -1,4 +1,4 @@
-# Welcome to the LEAF_production wiki!
+# Welcome to the LEAF production code wiki!
 Lixin Sun and Richard Fernandes, Canada Centre for Remote Sensing, Government of Canada 
 
 ## Abstract
@@ -7,3 +7,8 @@ The LEAF-Toolbox is a Google Earth Engine (GEE) application that produces biophy
 The basic spatial output unit of the LEAF production code is a tile (900km x 900km), which is defined by the Canadian geospatial tile grinding system (there are 26 tiles covering the Canadian landmass). Currently, the biophysical parameter dataset associated with one tile consists of 11 image files. Specifically, for each of four biophysical parameters (LAI, fCOVER, Albedo and fAPAR), there are two associated images, a parameter estimation and its corresponding uncertainty map (8 image files in total). Additionally, there are three ancillary image files (quality control, acquisition date and land cover partition). With spatial resolution set to 20m, the size of one tile’s parameter dataset (in GeoTiff format) ranges from 3.1GB to 44GB depending on the location of the tile. It must be noted that a smaller dataset size unnecessarily means less computing time is needed. The reason for this is that the size of the image files is determined by the homogeneity of the covered land surface. In northern Canada, the land cover is relatively homogeneous, however the number of satellite images involved in the calculation is larger due to the geometry of satellite paths. This leads to a longer computing time.    
 
 LEAF production code is released under the Government of Canada's [Open Government License](https://open.canada.ca/en/open-government-licence-canada)
+
+## Code Efficiency
+GEE applications (in either Javascript or Python) work based on a client-server architecture. This means that a user computer (client side), on which an application is intuitively executed, actually is a command sender, the majority of the computations are carried out on GEE cloud servers. In another word, a user computer is not a critical factor determining the efficiency of the LEAF production code. To verify this, we conducted an experiment with two totally different client-side user computers, a local computer and a virtual machine on Google Cloud. The experiment revealed that both testing environments need a similar amount of time to complete the computations for producing one tile’s parameter dataset. 
+
+Currently, at least 2 hours is required on average to produce a 20m resolution monthly parameter dataset for one tile, meaning that the generation of a Canadian national (26 tiles) one month 20m resolution biophysical parameter dataset requires at least 52 hours. Of course, this time requirement varies depending on the location of a tile, network connection status and time zone (day, night or weekend). So it can be estimated that three or 4 days are required to operationally finish a monthly 20m resolution national biophysical parameter map.  
