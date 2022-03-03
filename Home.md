@@ -28,7 +28,7 @@ _**conda activate leaf-prod**_
 
 _**conda install -c conda-forge earthengine-api**_
 
-To allow the LEAF tool being able to use EE python API, you have to obtain a credential from Google
+To allow LEAF tool being able to use EE python API, you have to obtain a credential from Google. Within your dedicated conda environment (e.g., “leaf_prod”), run “_**earthengine authenticate**_” command and follow the resultant instructions. A URL will be provided that generates an authorization code upon agreement. Copy the authorization code and enter it as the input of the command line
 
 ### 2.2 Obtain a copy of the LEAF production tool from GitHub
 
