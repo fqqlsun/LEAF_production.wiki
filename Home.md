@@ -28,6 +28,8 @@ _**conda activate leaf-prod**_
 
 _**conda install -c conda-forge earthengine-api**_
 
+To allow the LEAF tool being able to use EE python API, you have to obtain a credential from Google
+
 ### 2.2 Obtain a copy of the LEAF production tool from GitHub
 
  
