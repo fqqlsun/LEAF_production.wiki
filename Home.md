@@ -28,9 +28,21 @@ _**conda activate leaf-prod**_
 
 _**conda install -c conda-forge earthengine-api**_
 
-To allow LEAF tool being able to use EE python API, you have to obtain a credential from Google. Within your dedicated conda environment (e.g., “leaf_prod”), run “_**earthengine authenticate**_” command and follow the resultant instructions. A URL will be provided that generates an authorization code upon agreement. Copy the authorization code and enter it as the input of the command line
+To allow LEAF tool being able to use EE python API, you have to obtain a credential from Google. Within your dedicated conda environment (e.g., “leaf_prod”), run “_**earthengine authenticate**_” command and follow the subsequent instructions. A URL will be provided that generates an authorization code upon agreement. Copy the authorization code and enter it as the input of the command line.
 
 ### 2.2 Obtain a copy of the LEAF production tool from GitHub
+
+There are two ways in which you can obtain the source code hosted on Github.
+
+1. Download the source code from the option you can see when you land on github source code.
+
+2. Clone the repo on your desktop (which is same as downloading on desktop but in a GIT way). You just have to run only one command which is git clone https://github.com/username/repo-url.
+* Copy the url which is given in your clone with HTTPS box.
+
+* Open you terminal/command prompt and paste the url and hit enter
+
+* The source code is copied or downloaded on your preferred location.
+
 
  
 As a result, there are 11 the biophysical parameter data set associated with one tile consists of 11 image files in GeoTiff format. Specifically, for each of four biophysical parameters (LAI, fCOVER, Albedo and fAPAR), there are two associated images, a parameter estimation and its corresponding uncertainty map (8 image files in total). Additionally, there are three ancillary image files (quality control, acquisition date and land cover partition). With spatial resolution set to 20m, the size of one tile’s parameter dataset (in GeoTiff format) ranges from 3.1GB to 44GB depending on the location of the tile. It must be noted that a smaller dataset size unnecessarily means less computing time is needed. The reason for this is that the size of the image files is determined by the homogeneity of the covered land surface. In northern Canada, the land cover is relatively homogeneous, however the number of satellite images involved in the calculation is larger due to the geometry of satellite paths. This leads to a longer computing time.    
