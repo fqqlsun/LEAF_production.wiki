@@ -21,15 +21,15 @@ The installation of Anaconda on a local computer is a straightforward process. J
 
 It is highly recommended to create a dedicated conda environment for installing EE Python API and executing the LEAF production tool. Next line is the command for creating a dedicated conda environment ("leaf_prod" here is used to name the environment):
 
-_**conda create -n leaf_prod**_     
+`conda create -n leaf_prod`
 
 Once a dedicated conda environment has been created, the following commands can be used to activate the dedicated environment and install EE Python API to the dedicated environment:
 
-_**conda activate leaf-prod**_
+`conda activate leaf-prod`
 
-_**conda install -c conda-forge earthengine-api**_
+`conda install -c conda-forge earthengine-api`
 
-To allow LEAF tool being able to use EE python API, you have to obtain a credential from Google. Within your dedicated conda environment (e.g., “leaf_prod”), run “_**earthengine authenticate**_” command and follow the subsequent instructions. A URL will be provided that generates an authorization code upon agreement. Copy the authorization code and enter it as the input of the command line.
+To allow LEAF tool being able to use EE python API, you have to obtain a credential from Google. Within your dedicated conda environment (e.g., “leaf_prod”), run `earthengine authenticate` command and follow the subsequent instructions. A URL will be provided that generates an authorization code upon agreement. Copy the authorization code and enter it as the input of the command line.
 
 ### 2.2 Obtain a copy of the LEAF production tool from GitHub
 
@@ -46,13 +46,26 @@ There are two ways in which you can obtain the source code hosted on Github.
 
 ## 3. Run LEAF Production Tool
  
-The execution of LEAF production tool just needs a few python code lines. The following code is an example:
+LEAF production tool can be run through a few python statements similar as follows:
 
-`import ee
-ee.Initialize()
+`import ee`
 
-import LEAFNets as LFNs
-`
+`ee.Initialize()`
+
+`import LEAFNets as LFNs`
+
+`LEAF_PARAMS = {`
+    `'sensor': 101,                  # A sensor type code integer (one of 5, 7, 8, 101 or 102)    `
+    `'year': 2020,                   # A image acquisition year `
+    `'months': [5,6,7,8,9,10],       # A list of month integers `
+    `'prod_names': ['LAI', 'fCOVER', 'Albedo', 'fAPAR'],  # A list of biophysical parameter name strings`
+    `'tile_names': ['tile52'],       # A list of tile name strings  `
+    `'spatial_scale': 20,            # The spatial resolution (in meter) for exporting results`
+    `'location': 'storage',          # The location of product exporting ("drive" or "storage") `
+    `'bucket': 's2_leaf_2020_v0',    # The bucket name already created on Google Cloud Storage`
+    `'out_folder': ''}               # An optional specified folder name on Google Drive `
+
+`export_tasks = LFNs.LEAF_tool_main(LEAF_PARAMS)`
 
 ## 4. Major Data Structures Used In LEAF Production Tool
 
