@@ -47,7 +47,8 @@ There are two ways in which you can obtain the source code hosted on Github.
 ## 3. Run LEAF Production Tool
  
 Running LEAF production tool is straightforward. Only a few python statements are needed. The following python code is a sample.
-![alt text](https://github.com/[fqqslx]/[LEAF_production]/leaf_tool.jpg?raw=true)
+![alt text](https://github.com/fqqslx/LEAF_production/wiki_images/leaf_tool_code.jpg?raw=true)
+
 
 `import ee`
 
