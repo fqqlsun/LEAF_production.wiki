@@ -48,7 +48,7 @@ There are two ways in which you can obtain the source code hosted on Github.
  
 Running LEAF production tool is straightforward. Only a few python statements are needed. The following python code is a sample.
 
-![test](/assets/wiki_images/leaf_tool_code.png)
+![test](/wiki_images/leaf_tool_code.png)
 
 
 
