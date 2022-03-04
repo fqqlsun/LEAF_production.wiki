@@ -55,14 +55,23 @@ LEAF production tool can be run through a few python statements similar as follo
 `import LEAFNets as LFNs`
 
 `LEAF_PARAMS = {`
+
     `'sensor': 101,                  # A sensor type code integer (one of 5, 7, 8, 101 or 102)    `
+
     `'year': 2020,                   # A image acquisition year `
+
     `'months': [5,6,7,8,9,10],       # A list of month integers `
+
     `'prod_names': ['LAI', 'fCOVER', 'Albedo', 'fAPAR'],  # A list of biophysical parameter name strings`
+
     `'tile_names': ['tile52'],       # A list of tile name strings  `
+
     `'spatial_scale': 20,            # The spatial resolution (in meter) for exporting results`
+
     `'location': 'storage',          # The location of product exporting ("drive" or "storage") `
+
     `'bucket': 's2_leaf_2020_v0',    # The bucket name already created on Google Cloud Storage`
+
     `'out_folder': ''}               # An optional specified folder name on Google Drive `
 
 `export_tasks = LFNs.LEAF_tool_main(LEAF_PARAMS)`
