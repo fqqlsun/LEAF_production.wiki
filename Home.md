@@ -47,7 +47,12 @@ There are two ways in which you can obtain the source code hosted on Github.
 ## 3. Run LEAF Production Tool
  
 The execution of LEAF production tool just needs a few python code lines. The following code is an example:
-<import ee>
+
+`import ee
+ee.Initialize()
+
+import LEAFNets as LFNs
+`
 
 ## 4. Major Data Structures Used In LEAF Production Tool
 
