@@ -15,21 +15,21 @@ The prerequisites for running LEAF production tool on a local/client computer ar
 *  Install [Anaconda](https://www.anaconda.com/) and [Earth Engine (EE) Python API](https://developers.google.com/earth-engine/tutorials/community/intro-to-python-api-guiattard) on an local/client computer. The LEAF production tool must be executed through [Jupyter Notebook](https://jupyter.org/). Anaconda is a widely used Python distribution for data science. It includes the libraries required by both EE python API and Jupyter Notebook;
 * Clone or download a copy of the Python LEAF production tool from GitHub and save it on the local computer. 
 
-### 2.1 Install anaconda and EE python API
+### 2.1 Install Anaconda and EE python API
 
-The installation of Anaconda on a local computer is a straightforward process. Just go to the [website](https://www.anaconda.com/) of Anaconda and follow the given instructions. After the installation, an user needs to search (from the Start menu of Windows) and open Anaconda Prompt, because all conda command must be issued with the Prompt window. 
+The installation of Anaconda on a local computer is a straightforward process. Just go to the [website](https://www.anaconda.com/) of Anaconda and follow the given instructions. After the installation, an user needs to search (from the Start menu of Windows) and open **Anaconda Prompt**, because all conda command must be issued within the Prompt window. 
 
-It is highly recommended to create a dedicated conda environment for installing EE Python API and executing the LEAF production tool. Next line is the command for creating a dedicated conda environment ("leaf_prod" here is used to name the environment):
+It is highly recommended to create a dedicated conda environment for installing EE Python API and executing LEAF production tool. Next line is the command to create a dedicated conda environment ("leaf_prod" here is used to name the environment):
 
 `conda create -n leaf_prod`
 
-Once a dedicated conda environment has been created, the following commands can be used to activate the dedicated environment and install EE Python API to the dedicated environment:
+Once a dedicated conda environment has been created, the following commands can be used to activate the environment and install EE Python API to the environment:
 
 `conda activate leaf-prod`
 
 `conda install -c conda-forge earthengine-api`
 
-To allow LEAF tool being able to use EE python API, you have to obtain a credential from Google. Within your dedicated conda environment (e.g., “leaf_prod”), run `earthengine authenticate` command and follow the subsequent instructions. A URL will be provided that generates an authorization code upon agreement. Copy the authorization code and enter it as the input of the command line.
+To ensure you can access GEE server through your Google account, you have to obtain a credential from Google. In your dedicated environment (e.g., “leaf_prod”), run `earthengine authenticate` command and follow the subsequent instructions. A URL will be provided that generates an authorization code upon agreement. Copy the authorization code and enter it as the input of the command line.
 
 ### 2.2 Obtain a copy of the LEAF production tool from GitHub
 
@@ -46,7 +46,7 @@ There are two ways in which you can obtain the source code hosted on Github.
 
 ## 3. Run LEAF Production Tool
  
-LEAF production tool can be run through a few python statements similar as follows:
+Running LEAF production tool is straightforward. Only a few python statements are needed. The following python code is a sample.
 
 `import ee`
 
@@ -75,6 +75,13 @@ LEAF production tool can be run through a few python statements similar as follo
     `'out_folder': ''}               # An optional specified folder name on Google Drive `
 
 `export_tasks = LFNs.LEAF_tool_main(LEAF_PARAMS)`
+
+Within the package of LEAF production tool downloaded/cloned from GitHub, two files, leaf_tool.py and leaf_tool.ipynb, have been provided for quickly running LEAF production tool in two different ways. leaf_tool.py and leaf_tool.ipynb are normal python source code and Jupyter Notebook file, respectively. 
+
+To run leaf_tool.py file, enter the directory where LEAF code is saved with "cd" commands, type `python leaf_tool.py` then press ENTER key within Anaconda Prompt window. 
+
+To run LEAF production tool with leaf_tool.ipynb file, you have to first start Jupyter Notebook by either clicking on the **Jupyter Notebook** icon installed by Anaconda in the start menu or by typing `Jupyter Notebook` command in a terminal (cmd on Windows or Anaconda Prompt). This will open a new browser tab showing the **Notebook Dashboard**, a sort of control panel that allows (among other things) to select which notebook to open. Navigate to the directory where LEAF code is saved, click leaf_tool.ipynb file from there. This leads to another browser tab is opened. In leaf_tool.ipynb tab page, run  
+   
 
 ## 4. Major Data Structures Used In LEAF Production Tool
 
