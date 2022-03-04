@@ -2,6 +2,7 @@
 Lixin Sun and Richard Fernandes, Canada Centre for Remote Sensing, Government of Canada 
 
 ## 1. Description
+
 LEAF production tool is an application developed based on the Earth Engine (EE) python API. With this tool, users can efficiently produce biophysical parameter maps with associated uncertainty estimates from the surface reflectance satellite imagery stored in Google Earth Engine (GEE). The two major features of this tool are: (1) various production requirements can be achieved by configuring a flexible input parameter dictionary object; (2) all results can be automatically exported to a specified location (either Google Drive or Google Cloud Storage) in a batch mode. 
 
 The regular output spatial unit of the LEAF production tool is a tile (900km x 900km), which is defined by the Canadian geospatial tile griding system (there are 26 tiles covering the Canadian landmass). However, a customized polygon can also be utilized to define the spatial area of a production. Currently, four types of biophysical products (LAI, fCOVER, fAPAR and Albedo) can be generated with this tool. Note that all the instructions in this document assume on Windows platform, because that is the only system we tested the LEAF production tool on.  
@@ -45,7 +46,8 @@ There are two ways in which you can obtain the source code hosted on Github.
 
 ## 3. Run LEAF Production Tool
  
-As mentioned before, LEAF production tool must be run from a Jupyter Notebook. 
+The execution of LEAF production tool just needs a few python code lines. The following code is an example:
+<import ee>
 
 ## 4. Major Data Structures Used In LEAF Production Tool
 
